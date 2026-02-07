@@ -1,0 +1,858 @@
+html
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Професионални Бизнес Решения - Начало</title>
+    <meta name="description" content="Предлагаме висококачествени бизнес услуги и решения за вашия успех">
+    
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #3730a3;
+            --accent-color: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        /* Sticky Header */
+        .header-sticky {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hero Slider */
+        .hero-slider {
+            height: 80vh;
+            min-height: 500px;
+            position: relative;
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .swiper-slide {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+        
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Service Cards */
+        .service-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        
+        /* Portfolio Grid */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 64, 175, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        /* Gallery Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1f2937;
+            color: white;
+            padding: 20px;
+            display: none;
+            z-index: 999;
+        }
+        
+        /* Contact Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-slider {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .desktop-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header-sticky">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <i class="fas fa-building text-3xl text-blue-600 mr-3"></i>
+                    <span class="text-xl font-bold">БизнесПро</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <ul class="desktop-menu hidden md:flex space-x-8">
+                    <li><a href="#home" class="hover:text-blue-600 transition">Начало</a></li>
+                    <li><a href="#about" class="hover:text-blue-600 transition">За нас</a></li>
+                    <li><a href="#services" class="hover:text-blue-600 transition">Услуги</a></li>
+                    <li><a href="#portfolio" class="hover:text-blue-600 transition">Портфолио</a></li>
+                    <li><a href="#gallery" class="hover:text-blue-600 transition">Галерия</a></li>
+                    <li><a href="#contact" class="hover:text-blue-600 transition">Контакти</a></li>
+                </ul>
+                
+                <!-- Contact Button -->
+                <button class="hidden md:block bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition">
+                    <i class="fas fa-phone mr-2"></i> Свържете се
+                </button>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-xl font-bold">Меню</h3>
+                <button onclick="toggleMobileMenu()" class="text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="space-y-4">
+                <li><a href="#home" class="block py-2 text-lg">Начало</a></li>
+                <li><a href="#about" class="block py-2 text-lg">За нас</a></li>
+                <li><a href="#services" class="block py-2 text-lg">Услуги</a></li>
+                <li><a href="#portfolio" class="block py-2 text-lg">Портфолио</a></li>
+                <li><a href="#gallery" class="block py-2 text-lg">Галерия</a></li>
+                <li><a href="#contact" class="block py-2 text-lg">Контакти</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Hero Slider -->
+    <section id="home" class="hero-slider mt-16">
+        <div class="swiper heroSwiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920');">
+                    <div class="slide-overlay"></div>
+                    <div class="container mx-auto px-4 relative z-10">
+                        <div class="max-w-2xl text-white animate-fadeInUp">
+                            <h1 class="text-4xl md:text-6xl font-bold mb-4">Професионални Бизнес Решения</h1>
+                            <p class="text-lg md:text-xl mb-8">Изграждаме успешни партньорства и развиваме вашия бизнес</p>
+                            <button class="bg-blue-600 text-white px-8 py-3 rounded-full text-lg hover:bg-blue-700 transition">
+                                Научете повече
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1920');">
+                    <div class="slide-overlay"></div>
+                    <div class="container mx-auto px-4 relative z-10">
+                        <div class="max-w-2xl text-white">
+                            <h1 class="text-4xl md:text-6xl font-bold mb-4">Иновативни Подходи</h1>
+                            <p class="text-lg md:text-xl mb-8">Модерни технологии и експертни решения за вашия успех</p>
+                            <button class="bg-amber-500 text-white px-8 py-3 rounded-full text-lg hover:bg-amber-600 transition">
+                                Започнете сега
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1920');">
+                    <div class="slide-overlay"></div>
+                    <div class="container mx-auto px-4 relative z-10">
+                        <div class="max-w-2xl text-white">
+                            <h1 class="text-4xl md:text-6xl font-bold mb-4">Екип от Професионалисти</h1>
+                            <p class="text-lg md:text-xl mb-8">Доверете се на нашия опит и експертиза</p>
+                            <button class="bg-blue-600 text-white px-8 py-3 rounded-full text-lg hover:bg-blue-700 transition">
+                                Свържете се с нас
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+    
+    <!-- Company Introduction -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Добре дошли в БизнесПро</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    Ние сме водеща компания в предоставянето на бизнес решения с над 10 години опит. 
+                    Нашата мисия е да помагаме на компаниите да растат и да постигат своите цели чрез 
+                    иновативни подходи и персонализирани стратегии.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Advantages Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Нашите Предимства</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Advantage 1 -->
+                <div class="text-center">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Доказани Резултати</h3>
+                    <p class="text-gray-600">Над 500+ успешно реализирани проекта и доволни клиенти</p>
+                </div>
+                
+                <!-- Advantage 2 -->
+                <div class="text-center">
+                    <div class="bg-amber-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-3xl text-amber-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Експертен Екип</h3>
+                    <p class="text-gray-600">Сертифицирани специалисти с богат опит във всички сфери</p>
+                </div>
+                
+                <!-- Advantage 3 -->
+                <div class="text-center">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Гарантирано Качество</h3>
+                    <p class="text-gray-600">100% гаранция за качество и навременно изпълнение</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Preview -->
+    <section id="services" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Нашите Услуги</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-8 rounded-lg text-center">
+                    <i class="fas fa-briefcase text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Бизнес Консултации</h3>
+                    <p class="text-gray-600 mb-4">Професионални съвети и стратегии за развитие на вашия бизнес</p>
+                    <button class="text-blue-600 font-semibold hover:text-blue-700 transition">
+                        Научете повече →
+                    </button>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-8 rounded-lg text-center">
+                    <i class="fas fa-code text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Уеб Разработка</h3>
+                    <p class="text-gray-600 mb-4">Модерни и функционални уебсайтове и приложения</p>
+                    <button class="text-blue-600 font-semibold hover:text-blue-700 transition">
+                        Научете повече →
+                    </button>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-8 rounded-lg text-center">
+                    <i class="fas fa-bullhorn text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Дигитален Маркетинг</h3>
+                    <p class="text-gray-600 mb-4">Ефективни маркетинг кампании за онлайн присъствие</p>
+                    <button class="text-blue-600 font-semibold hover:text-blue-700 transition">
+                        Научете повече →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Call to Action -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Готови сте да започнете?</h2>
+            <p class="text-xl mb-8">Свържете се с нас днес и направете първата стъпка към успеха</p>
+            <button class="bg-white text-blue-600 px-8 py-3 rounded-full text-lg font-semibold hover:bg-gray-100 transition">
+                Безплатна консултация
+            </button>
+        </div>
+    </section>
+    
+    <!-- Portfolio Preview -->
+    <section id="portfolio" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Нашето Портфолио</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Portfolio Item 1 -->
+                <div class="portfolio-item relative rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" alt="Project 1" class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay text-white text-center p-4">
+                        <h3 class="text-xl font-bold mb-2">Финансова Платформа</h3>
+                        <p>Разработка на комплексна система за управление</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 2 -->
+                <div class="portfolio-item relative rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800" alt="Project 2" class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay text-white text-center p-4">
+                        <h3 class="text-xl font-bold mb-2">Е-commerce Решение</h3>
+                        <p>Онлайн магазин с интегрирана логистика</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 3 -->
+                <div class="portfolio-item relative rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800" alt="Project 3" class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay text-white text-center p-4">
+                        <h3 class="text-xl font-bold mb-2">Корпоративен Уебсайт</h3>
+                        <p>Модерен сайт с интегрирани бизнес процеси</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Галерия</h2>
+            
+            <!-- Gallery Filter -->
+            <div class="flex justify-center mb-8">
+                <div class="flex flex-wrap gap-4">
+                    <button class="filter-btn active px-6 py-2 rounded-full bg-blue-600 text-white" data-filter="all">
+                        Всички
+                    </button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition" data-filter="office">
+                        Офис
+                    </button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition" data-filter="events">
+                        Събития
+                    </button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition" data-filter="team">
+                        Екип
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4" id="galleryGrid">
+                <div class="gallery-item" data-category="office">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400" alt="Gallery 1" 
+                         class="w-full h-64 object-cover rounded-lg cursor-pointer hover:opacity-90 transition">
+                </div>
+                <div class="gallery-item" data-category="events">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=400" alt="Gallery 2" 
+                         class="w-full h-64 object-cover rounded-lg cursor-pointer hover:opacity-90 transition">
+                </div>
+                <div class="gallery-item" data-category="team">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400" alt="Gallery 3" 
+                         class="w-full h-64 object-cover rounded-lg cursor-pointer hover:opacity-90 transition">
+                </div>
+                <div class="gallery-item" data-category="office">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400" alt="Gallery 4" 
+                         class="w-full h-64 object-cover rounded-lg cursor-pointer hover:opacity-90 transition">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Us Section -->
+    <section id="about" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">За Нас</h2>
+            
+            <!-- Company Story -->
+            <div class="max-w-4xl mx-auto mb-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Нашата История</h3>
+                        <p class="text-gray-600 mb-4">
+                            БизнесПро е основана през 2013 година с ясна визия - да предоставяме 
+                            висококачествени бизнес решения на компании от всякакъв мащаб. През годините 
+                            изградихме репутация на надежден партньор, който винаги поставя нуждите на 
+                            клиентите на първо място.
+                        </p>
+                        <p class="text-gray-600">
+                            Днес сме горди да работим с над 200 компании в България и чужбина, като 
+                            продължаваме да развиваме и усъвършенстваме нашите услуги.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800" 
+                             alt="About Us" class="rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Section -->
+            <div>
+                <h3 class="text-2xl font-bold text-center mb-8">Нашият Екип</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Team Member 1 -->
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" 
+                             alt="Team Member 1" class="w-48 h-48 rounded-full mx-auto mb-4 object-cover">
+                        <h4 class="text-xl font-bold mb-2">Георги Петров</h4>
+                        <p class="text-gray-600 mb-2">Главен изпълнителен директор</p>
+                        <p class="text-sm text-gray-500">15+ години опит в управлението на бизнес процеси</p>
+                    </div>
+                    
+                    <!-- Team Member 2 -->
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" 
+                             alt="Team Member 2" class="w-48 h-48 rounded-full mx-auto mb-4 object-cover">
+                        <h4 class="text-xl font-bold mb-2">Мария Иванова</h4>
+                        <p class="text-gray-600 mb-2">Технически директор</p>
+                        <p class="text-sm text-gray-500">Експерт в областта на дигиталните технологии</p>
+                    </div>
+                    
+                    <!-- Team Member 3 -->
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400" 
+                             alt="Team Member 3" class="w-48 h-48 rounded-full mx-auto mb-4 object-cover">
+                        <h4 class="text-xl font-bold mb-2">Стефан Димитров</h4>
+                        <p class="text-gray-600 mb-2">Маркетинг директор</p>
+                        <p class="text-sm text-gray-500">Специалист по дигитален маркетинг и стратегии</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Свържете се с нас</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Изпратете запитване</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Вашето име *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email адрес *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Телефон">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Тема">
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" rows="5" placeholder="Вашето съобщение *" required></textarea>
+                        </div>
+                        <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 transition w-full md:w-auto">
+                            Изпрати съобщение
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info & Map -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Контактна информация</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-blue-600 mr-4 mt-1"></i>
+                            <div>
+                                <strong>Адрес:</strong><br>
+                                бул. Витоша 123, София 1000, България
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-blue-600 mr-4 mt-1"></i>
+                            <div>
+                                <strong>Телефон:</strong><br>
+                                +359 2 123 4567
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-blue-600 mr-4 mt-1"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                info@biznespro.bg
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-blue-600 mr-4 mt-1"></i>
+                            <div>
+                                <strong>Работно време:</strong><br>
+                                Понеделник - Петък: 09:00 - 18:00<br>
+                                Събота - Неделя: Затворено
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map Placeholder -->
+                    <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
+                        <p class="text-gray-500">Google Maps ще се зареди тук</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-building text-2xl text-blue-400 mr-3"></i>
+                        <span class="text-xl font-bold text-white">БизнесПро</span>
+                    </div>
+                    <p class="text-sm">Вашият надежден партньор в бизнес решенията</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-2xl hover:text-blue-400 transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-2xl hover:text-pink-400 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-2xl hover:text-blue-300 transition">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Бързи връзки</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-white transition">Начало</a></li>
+                        <li><a href="#about" class="hover:text-white transition">За нас</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Услуги</a></li>
+                        <li><a href="#portfolio" class="hover:text-white transition">Портфолио</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Услуги</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Бизнес консултации</a></li>
+                        <li><a href="#" class="hover:text-white transition">Уеб разработка</a></li>
+                        <li><a href="#" class="hover:text-white transition">Дигитален маркетинг</a></li>
+                        <li><a href="#" class="hover:text-white transition">SEO оптимизация</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Контакти</h4>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-phone mr-2"></i>+359 2 123 4567</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@biznespro.bg</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>София, България</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-8 border-gray-800">
+            
+            <div class="text-center">
+                <p>&copy; 2024 БизнесПро. Всички права запазени.</p>
+                <p class="mt-2">
+                    <a href="#" class="hover:text-white transition">Политика за поверителност</a> | 
+                    <a href="#" class="hover:text-white transition">Условия за ползване</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="mb-4 md:mb-0">
+                    Използваме бисквитки, за да подобрим вашето изживяване. 
+                    <a href="#" class="underline">Научете повече</a>
+                </p>
+                <div class="flex space-x-4">
+                    <button onclick="acceptCookies()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">
+                        Приемам
+                    </button>
+                    <button onclick="declineCookies()" class="bg-gray-600 text-white px-6 py-2 rounded hover:bg-gray-700 transition">
+                        Отказвам
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="absolute top-4 right-4 text-white text-3xl" onclick="closeLightbox()">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="Gallery Image">
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        var swiper = new Swiper(".heroSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+        
+        // Gallery Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('bg-blue-600', 'text-white'));
+                filterBtns.forEach(b => b.classList.add('bg-gray-200'));
+                this.classList.remove('bg-gray-200');
+                this.classList.add('bg-blue-600', 'text-white');
+                
+                // Filter items
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Lightbox
+        const galleryImgs = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        
+        galleryImgs.forEach(img => {
+            img.addEventListener('click', function() {
+                lightbox.style.display = 'flex';
+                lightboxImg.src = this.src;
+            });
+        });
+        
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+        
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Благодарим ви за съобщението! Ще се свържем с вас скоро.');
+            this.reset();
+        });
+        
+        // Cookie Banner
+        window.addEventListener('load', function() {
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    document.getElementById('cookieBanner').style.display = 'block';
+                }, 2000);
+            }
+        });
+        
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+        
+        function declineCookies() {
+            localStorage.setItem('cookiesAccepted', 'false');
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.remove('active');
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-sticky');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
